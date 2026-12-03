@@ -6,21 +6,25 @@
 <title>Bars Mobile — iPhone в Бишкеке, рассрочка и trade-in</title>
 <meta name="description" content="Bars Mobile — магазин iPhone и аксессуаров в Бишкеке. Рассрочка, trade-in, скупка телефонов. ИП Таласбеков Д.Т.">
 <style>
-  :root { --bg:#0b0b0f; --card:#16161d; --text:#f2f2f5; --muted:#a0a0ab; --accent:#f5a524; --line:#26262f; }
+  :root { --bg:#070b24; --card:#0f1538; --text:#f4f6ff; --muted:#a3aacc; --accent:#ffffff; --line:#1f2852; }
   * { box-sizing:border-box; margin:0; padding:0; }
   body { font-family:-apple-system, "Segoe UI", Roboto, Arial, sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
   .wrap { max-width:960px; margin:0 auto; padding:0 20px; }
   header { padding:22px 0; border-bottom:1px solid var(--line); }
   header .wrap { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
-  .logo { font-size:22px; font-weight:800; letter-spacing:.5px; }
-  .logo span { color:var(--accent); }
+  .logo { display:flex; align-items:center; gap:12px; font-size:20px; font-weight:800; letter-spacing:.5px; }
+  .logo img { height:52px; width:auto; border-radius:8px; }
+  .logo span { color:var(--muted); font-weight:600; }
+  .hero { display:grid; grid-template-columns:1.3fr 1fr; gap:32px; align-items:center; }
+  .hero-logo img { width:100%; max-width:360px; display:block; margin-left:auto; border-radius:20px; }
+  @media (max-width:720px) { .hero { grid-template-columns:1fr; } .hero-logo { order:-1; } .hero-logo img { margin:0 auto; max-width:240px; } }
   nav a { color:var(--muted); text-decoration:none; margin-left:18px; font-size:15px; }
   nav a:hover { color:var(--text); }
   .hero { padding:72px 0 56px; }
   .hero h1 { font-size:clamp(30px,5vw,48px); line-height:1.15; margin-bottom:16px; }
   .hero p { color:var(--muted); font-size:18px; max-width:620px; margin-bottom:28px; }
   .btn { display:inline-block; padding:13px 22px; border-radius:12px; font-weight:600; text-decoration:none; margin:0 10px 10px 0; }
-  .btn-main { background:var(--accent); color:#111; }
+  .btn-main { background:var(--accent); color:#070b24; }
   .btn-alt { border:1px solid var(--line); color:var(--text); }
   section { padding:44px 0; border-top:1px solid var(--line); }
   h2 { font-size:26px; margin-bottom:22px; }
@@ -41,7 +45,7 @@
 <body>
 <header>
   <div class="wrap">
-    <div class="logo">Bars<span>Mobile</span></div>
+    <div class="logo"><img src="Логотип%20«Барс%20Мобайл»%20с%20леопардом.png" alt="Барс Мобайл">Bars Mobile <span>· Барс Мобайл</span></div>
     <nav>
       <a href="#services">Услуги</a>
       <a href="#installment">Рассрочка</a>
@@ -52,10 +56,13 @@
 
 <main class="wrap">
   <div class="hero">
+   <div>
     <h1>iPhone в Бишкеке —<br>с рассрочкой и trade-in</h1>
-    <p>Bars Mobile продаёт новые и б/у iPhone и аксессуары. Оформляем рассрочку через банк и напрямую в магазине, принимаем старые телефоны в зачёт.</p>
+    <p>Bars Mobile продаёт новые и б/у iPhone и аксессуары. Оформляем рассрочку через банк и без банка, принимаем старые телефоны в зачёт, ремонтируем и доставляем по всему Кыргызстану. Ждём вас в Old Bishkek, павильон N19, ежедневно с 10:00 до 22:00.</p>
     <a class="btn btn-main" href="https://wa.me/996507981397">Написать в WhatsApp</a>
     <a class="btn btn-alt" href="https://www.instagram.com/bars_mobilekg/">Instagram @bars_mobilekg</a>
+   </div>
+   <div class="hero-logo"><img src="Логотип%20«Барс%20Мобайл»%20с%20леопардом.png" alt="Логотип Барс Мобайл"></div>
   </div>
 
   <section id="services">
@@ -66,6 +73,8 @@
       <div class="card"><h3>🔄 Trade-in</h3><p>Сдайте старый телефон и доплатите разницу за новый.</p></div>
       <div class="card"><h3>💰 Скупка</h3><p>Покупаем телефоны за наличные после проверки.</p></div>
       <div class="card"><h3>🎧 Аксессуары</h3><p>Чехлы, стёкла, зарядки и другие аксессуары.</p></div>
+      <div class="card"><h3>🛠️ Ремонт</h3><p>Ремонт телефонов: экраны, батареи, разъёмы и другое.</p></div>
+      <div class="card"><h3>🇰🇬 Доставка</h3><p>Доставляем по всему Кыргызстану.</p></div>
     </div>
   </section>
 
@@ -82,7 +91,8 @@
   <section id="contacts">
     <h2>Контакты и реквизиты</h2>
     <table>
-      <tr><td>Магазин</td><td>Bars Mobile, г. Бишкек</td></tr>
+      <tr><td>Магазин</td><td>Bars Mobile, ТЦ Old Bishkek, павильон N19, г. Бишкек</td></tr>
+      <tr><td>Часы работы</td><td>Ежедневно 10:00–22:00</td></tr>
       <tr><td>WhatsApp</td><td><a class="link" href="https://wa.me/996507981397">+996 507 981 397</a></td></tr>
       <tr><td>Телефон</td><td><a class="link" href="tel:+996772747282">+996 772 747 282</a></td></tr>
       <tr><td>E-mail</td><td><a class="link" href="mailto:admin@barsmobile.kg">admin@barsmobile.kg</a></td></tr>
