@@ -1,111 +1,323 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bars Mobile — iPhone в Бишкеке, рассрочка и trade-in</title>
-<meta name="description" content="Bars Mobile — магазин iPhone и аксессуаров в Бишкеке. Рассрочка, trade-in, скупка телефонов. ИП Таласбеков Д.Т.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bars Mobile — iPhone и рассрочка в Бишкеке</title>
+<meta name="description" content="Bars Mobile — новые и проверенные iPhone в Бишкеке. Рассрочка с банком и без банка, trade-in, ремонт и доставка по Кыргызстану. ИП Таласбеков Д.Т.">
 <style>
-  :root { --bg:#070b24; --card:#0f1538; --text:#f4f6ff; --muted:#a3aacc; --accent:#ffffff; --line:#1f2852; }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:-apple-system, "Segoe UI", Roboto, Arial, sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
-  .wrap { max-width:960px; margin:0 auto; padding:0 20px; }
-  header { padding:22px 0; border-bottom:1px solid var(--line); }
-  header .wrap { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
-  .logo { display:flex; align-items:center; gap:12px; font-size:20px; font-weight:800; letter-spacing:.5px; }
-  .logo img { height:52px; width:auto; border-radius:8px; }
-  .logo span { color:var(--muted); font-weight:600; }
-  .hero { display:grid; grid-template-columns:1.3fr 1fr; gap:32px; align-items:center; }
-  .hero-logo img { width:100%; max-width:360px; display:block; margin-left:auto; border-radius:20px; }
-  @media (max-width:720px) { .hero { grid-template-columns:1fr; } .hero-logo { order:-1; } .hero-logo img { margin:0 auto; max-width:240px; } }
-  nav a { color:var(--muted); text-decoration:none; margin-left:18px; font-size:15px; }
-  nav a:hover { color:var(--text); }
-  .hero { padding:72px 0 56px; }
-  .hero h1 { font-size:clamp(30px,5vw,48px); line-height:1.15; margin-bottom:16px; }
-  .hero p { color:var(--muted); font-size:18px; max-width:620px; margin-bottom:28px; }
-  .btn { display:inline-block; padding:13px 22px; border-radius:12px; font-weight:600; text-decoration:none; margin:0 10px 10px 0; }
-  .btn-main { background:var(--accent); color:#070b24; }
-  .btn-alt { border:1px solid var(--line); color:var(--text); }
-  section { padding:44px 0; border-top:1px solid var(--line); }
-  h2 { font-size:26px; margin-bottom:22px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; }
-  .card h3 { font-size:17px; margin-bottom:6px; }
-  .card p { color:var(--muted); font-size:15px; }
-  ol { padding-left:20px; color:var(--muted); }
-  ol li { margin-bottom:8px; }
-  ol b { color:var(--text); }
-  table { width:100%; border-collapse:collapse; font-size:15px; }
-  td { padding:10px 0; border-bottom:1px solid var(--line); vertical-align:top; }
-  td:first-child { color:var(--muted); width:40%; padding-right:16px; }
-  a.link { color:var(--accent); text-decoration:none; }
-  footer { padding:28px 0 40px; color:var(--muted); font-size:13px; border-top:1px solid var(--line); }
+:root{--bg:#050d20;--panel:#101d35;--blue:#0866ff;--cyan:#55baff;--white:#f8faff;--muted:#aab7cc;--border:#273c60}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:-apple-system,"Segoe UI",Roboto,Inter,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+.container{max-width:1280px;margin:auto;padding:0 32px}
+
+/* HEADER */
+header{padding:18px 0;border-bottom:1px solid #ffffff12;position:sticky;top:0;background:#050d20e6;backdrop-filter:blur(10px);z-index:10}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo img{height:54px;width:54px;object-fit:cover;border-radius:12px}
+.logo b{display:block;font-size:22px;font-weight:900;font-style:italic;line-height:1}
+.logo small{display:block;font-size:10px;letter-spacing:4px;color:var(--muted);margin-top:4px}
+.menu{display:flex;align-items:center;gap:26px;font-size:15px;font-weight:600}
+.menu a:hover{color:var(--cyan)}
+.nav-info{font-size:12px;line-height:1.6;color:#d4dfef}
+
+/* BUTTONS */
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:10px;padding:14px 24px;border-radius:15px;border:1px solid #ffffff30;color:#fff;font-size:15px;font-weight:700;cursor:pointer;transition:.25s}
+.btn-blue{background:linear-gradient(120deg,#20a6ff,#0348ed);box-shadow:0 5px 25px #006aff40}
+.btn-blue:hover{transform:translateY(-3px);box-shadow:0 8px 35px #006aff80}
+.btn-outline{background:#ffffff08;border-color:#9acbff}
+.btn-green{background:#00a83c;border-color:#00a83c}
+
+/* HERO */
+.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px;padding:60px 0 40px}
+.hero h1{font-size:clamp(36px,4.2vw,62px);font-weight:900;line-height:1.08;letter-spacing:-1.5px}
+.gradient-text{background:linear-gradient(90deg,#53baff,#1682ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:20px 0 26px;color:#d4dfef;font-size:19px;line-height:1.6}
+.hero-buttons{display:flex;flex-wrap:wrap;gap:14px}
+.hero-visual{position:relative;display:flex;justify-content:center;align-items:center;min-height:340px}
+.hero-visual::before{content:"";position:absolute;width:380px;height:300px;background:#087aff;filter:blur(110px);opacity:.4}
+.hero-visual img{position:relative;width:100%;max-width:380px;border-radius:28px;border:1px solid var(--border);box-shadow:0 20px 60px #0009}
+
+/* CSS PHONE */
+.phone{position:relative;width:95px;height:165px;border:4px solid #a9b6ca;border-radius:19px;background:linear-gradient(145deg,#e5e9f2,#606d84);padding:6px;box-shadow:0 15px 40px #0009;transform:rotate(-5deg)}
+.phone::before{content:"";position:absolute;width:40px;height:11px;background:#030914;border-radius:20px;top:8px;left:50%;transform:translateX(-50%);z-index:2}
+.phone-screen{height:100%;border-radius:13px;background:linear-gradient(145deg,#192b54,#047bff,#b8dfff);overflow:hidden;position:relative}
+.phone-screen::after{content:"";position:absolute;inset:45% -40% -30%;border-radius:50%;background:linear-gradient(120deg,#a5dfff,#1749bd);transform:rotate(-35deg)}
+
+/* BENEFITS */
+.benefits{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--border);border-radius:18px;background:#101d35b5;padding:20px 10px;margin:0 0 40px}
+.benefit{display:flex;gap:14px;align-items:center;padding:0 20px;border-right:1px solid var(--border)}
+.benefit:last-child{border:0}
+.benefit-icon{font-size:30px}
+.benefit strong{display:block;margin-bottom:4px}
+.benefit small{color:var(--muted)}
+
+/* SECTIONS */
+section{scroll-margin-top:100px}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:40px 0 22px}
+.section-title h2{font-size:34px;font-weight:900}
+.filters{display:flex;gap:10px;flex-wrap:wrap}
+.filter{border:1px solid transparent;padding:11px 20px;border-radius:12px;background:#172744;color:#fff;cursor:pointer;font:inherit}
+.filter.active{background:var(--blue);border-color:#59baff}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.product{background:linear-gradient(140deg,#172944,#0c172b);border:1px solid var(--border);border-radius:18px;padding:20px;display:flex;gap:15px;align-items:center;min-width:0;transition:.25s}
+.product:hover{transform:translateY(-5px);border-color:#278cff}
+.product-image{width:42%;height:175px;display:flex;align-items:center;justify-content:center;font-size:70px}
+.product-info{flex:1;min-width:0}
+.product-info h3{font-size:18px}
+.product-info p{color:var(--muted);font-size:13px;margin-top:9px;line-height:1.5}
+.product-info .btn{margin-top:15px;padding:10px;width:100%;background:#e9efff;color:#08152b;border-radius:10px;font-size:13px}
+.colors{display:flex;gap:7px;margin-top:10px}
+.color{width:15px;height:15px;border-radius:50%;border:1px solid #ffffff80}
+.note{color:var(--muted);font-size:13px;margin-top:14px}
+
+/* PROMO */
+.promo-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;margin:40px 0}
+.promo{min-height:195px;border:1px solid #4276b7;border-radius:20px;padding:26px 30px;background:linear-gradient(115deg,#172b57,#0749c6);position:relative;overflow:hidden}
+.promo.trade{background:linear-gradient(115deg,#17243d,#102d55)}
+.promo h2{font-size:30px;margin-bottom:12px}
+.promo p,.promo li{color:#e1eaff;line-height:1.7}
+.promo ol{padding-left:20px;margin-bottom:6px;position:relative;z-index:1}
+.promo .btn{margin-top:16px;position:relative;z-index:1}
+.promo-decoration{position:absolute;right:6%;bottom:-60px;font-size:150px;opacity:.25}
+
+/* CONTACTS */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:50px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:24px 26px}
+.card h3{margin-bottom:14px;font-size:20px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:9px 0;border-bottom:1px solid var(--border);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td:first-child{color:var(--muted);width:42%;padding-right:14px}
+td a{color:var(--cyan)}
+
+/* FOOTER */
+footer{background:#030918;border-top:1px solid var(--border);padding:36px 0;color:var(--muted);font-size:14px;line-height:1.7}
+.footer-content{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}
+footer h3{color:#fff;margin-bottom:10px}
+footer a:hover{color:var(--cyan)}
+
+/* RESPONSIVE */
+@media(max-width:1100px){.menu{gap:15px}.nav-info{display:none}.products{grid-template-columns:repeat(2,1fr)}.benefit{padding:0 10px}}
+@media(max-width:750px){
+  .container{padding:0 16px}
+  header{padding:12px 0}
+  .nav{flex-wrap:wrap}
+  .menu{order:3;width:100%;justify-content:space-between;overflow-x:auto;font-size:13px;padding:8px 0 2px}
+  .logo img{height:44px;width:44px}
+  .logo b{font-size:18px}
+  .nav>.btn{padding:10px 14px;font-size:13px}
+  .hero{grid-template-columns:1fr;padding:30px 0 20px}
+  .hero-visual{order:-1;min-height:0}
+  .hero-visual img{max-width:230px}
+  .hero h1{font-size:36px}
+  .hero p{font-size:16px}
+  .benefits{grid-template-columns:repeat(2,1fr);gap:20px}
+  .benefit{border:0;padding:0 8px}
+  .benefit-icon{font-size:24px}
+  .benefit strong{font-size:13px}
+  .benefit small{font-size:11px}
+  .section-title h2{font-size:26px}
+  .products{grid-template-columns:1fr}
+  .product-image{width:40%}
+  .promo-grid,.contact-grid{grid-template-columns:1fr}
+  .promo h2{font-size:24px}
+}
+@media(max-width:380px){.hero h1{font-size:31px}.hero-buttons .btn{width:100%}.filter{padding:9px 12px;font-size:12px}}
 </style>
 </head>
 <body>
+
 <header>
-  <div class="wrap">
-    <div class="logo"><img src="Логотип%20«Барс%20Мобайл»%20с%20леопардом.png" alt="Барс Мобайл">Bars Mobile <span>· Барс Мобайл</span></div>
-    <nav>
-      <a href="#services">Услуги</a>
-      <a href="#installment">Рассрочка</a>
-      <a href="#contacts">Контакты</a>
-    </nav>
-  </div>
+<div class="container nav">
+  <a href="#" class="logo">
+    <img src="Логотип%20«Барс%20Мобайл»%20с%20леопардом.png" alt="Логотип Барс Мобайл">
+    <span><b>Барс Мобайл</b><small>BARS MOBILE</small></span>
+  </a>
+  <nav class="menu">
+    <a href="#catalog">Каталог</a>
+    <a href="#installment">Рассрочка</a>
+    <a href="#trade">Trade-in</a>
+    <a href="#service">Сервис</a>
+    <a href="#contacts">Контакты</a>
+  </nav>
+  <div class="nav-info">📍 Бишкек, Old Bishkek, павильон N19<br>⏱ Ежедневно 10:00–22:00</div>
+  <a class="btn btn-green" href="https://wa.me/996507981397">WhatsApp</a>
+</div>
 </header>
 
-<main class="wrap">
-  <div class="hero">
-   <div>
-    <h1>iPhone в Бишкеке —<br>с рассрочкой и trade-in</h1>
-    <p>Bars Mobile продаёт новые и б/у iPhone и аксессуары. Оформляем рассрочку через банк и без банка, принимаем старые телефоны в зачёт, ремонтируем и доставляем по всему Кыргызстану. Ждём вас в Old Bishkek, павильон N19, ежедневно с 10:00 до 22:00.</p>
-    <a class="btn btn-main" href="https://wa.me/996507981397">Написать в WhatsApp</a>
-    <a class="btn btn-alt" href="https://www.instagram.com/bars_mobilekg/">Instagram @bars_mobilekg</a>
-   </div>
-   <div class="hero-logo"><img src="Логотип%20«Барс%20Мобайл»%20с%20леопардом.png" alt="Логотип Барс Мобайл"></div>
+<main class="container">
+
+<section class="hero">
+  <div>
+    <h1>Твой новый iPhone —<br><span class="gradient-text">ближе, чем кажется</span></h1>
+    <p>Новые и проверенные iPhone в Бишкеке. Рассрочка с банком и без банка, trade-in, скупка, ремонт и доставка по всему Кыргызстану.</p>
+    <div class="hero-buttons">
+      <a href="#catalog" class="btn btn-blue">Выбрать iPhone →</a>
+      <a href="#installment" class="btn btn-outline">Как работает рассрочка</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <img src="Логотип%20«Барс%20Мобайл»%20с%20леопардом.png" alt="Барс Мобайл">
+  </div>
+</section>
+
+<section class="benefits">
+  <div class="benefit"><span class="benefit-icon">💳</span><div><strong>Рассрочка</strong><small>С банком и без банка</small></div></div>
+  <div class="benefit"><span class="benefit-icon">🔄</span><div><strong>Trade-in</strong><small>Обмен старого телефона</small></div></div>
+  <div class="benefit"><span class="benefit-icon">✅</span><div><strong>Проверенные iPhone</strong><small>Проверка перед продажей</small></div></div>
+  <div class="benefit"><span class="benefit-icon">🚚</span><div><strong>Доставка</strong><small>По всему Кыргызстану</small></div></div>
+</section>
+
+<section id="catalog">
+  <div class="section-title">
+    <h2>Каталог</h2>
+    <div class="filters">
+      <button class="filter active" data-filter="all">Все</button>
+      <button class="filter" data-filter="new">Новые</button>
+      <button class="filter" data-filter="used">Б/У</button>
+      <button class="filter" data-filter="accessories">Аксессуары</button>
+    </div>
   </div>
 
-  <section id="services">
-    <h2>Что мы делаем</h2>
-    <div class="grid">
-      <div class="card"><h3>📲 iPhone</h3><p>Новые и б/у iPhone с проверкой. Актуальный каталог — в Instagram.</p></div>
-      <div class="card"><h3>💳 Рассрочка</h3><p>Через банк или напрямую в магазине, без лишних справок.</p></div>
-      <div class="card"><h3>🔄 Trade-in</h3><p>Сдайте старый телефон и доплатите разницу за новый.</p></div>
-      <div class="card"><h3>💰 Скупка</h3><p>Покупаем телефоны за наличные после проверки.</p></div>
-      <div class="card"><h3>🎧 Аксессуары</h3><p>Чехлы, стёкла, зарядки и другие аксессуары.</p></div>
-      <div class="card"><h3>🛠️ Ремонт</h3><p>Ремонт телефонов: экраны, батареи, разъёмы и другое.</p></div>
-      <div class="card"><h3>🇰🇬 Доставка</h3><p>Доставляем по всему Кыргызстану.</p></div>
-    </div>
-  </section>
+  <div class="products">
+    <article class="product" data-type="new">
+      <div class="product-image"><div class="phone"><div class="phone-screen"></div></div></div>
+      <div class="product-info">
+        <h3>iPhone Pro / Pro Max</h3>
+        <p>Новые<br>Разные объёмы памяти</p>
+        <div class="colors"><span class="color" style="background:#aeb4bd"></span><span class="color" style="background:#d7c8a7"></span><span class="color" style="background:#3b3f47"></span></div>
+        <a class="btn" href="https://wa.me/996507981397?text=Здравствуйте!%20Хочу%20узнать%20цену%20нового%20iPhone%20Pro">Уточнить цену →</a>
+      </div>
+    </article>
 
-  <section id="installment">
-    <h2>Как работает рассрочка в магазине</h2>
+    <article class="product" data-type="new">
+      <div class="product-image"><div class="phone" style="background:#dce7f4"><div class="phone-screen" style="background:linear-gradient(140deg,#d8efff,#2689ff)"></div></div></div>
+      <div class="product-info">
+        <h3>iPhone</h3>
+        <p>Новые<br>Разные объёмы памяти</p>
+        <div class="colors"><span class="color" style="background:#fff"></span><span class="color" style="background:#6ca9e7"></span><span class="color" style="background:#edb9d1"></span></div>
+        <a class="btn" href="https://wa.me/996507981397?text=Здравствуйте!%20Хочу%20узнать%20цену%20нового%20iPhone">Уточнить цену →</a>
+      </div>
+    </article>
+
+    <article class="product" data-type="used">
+      <div class="product-image"><div class="phone" style="background:#8b81a8"><div class="phone-screen" style="background:linear-gradient(145deg,#b4a4ed,#402b88)"></div></div></div>
+      <div class="product-info">
+        <h3>iPhone б/у</h3>
+        <p>Проверенные<br>Актуальное наличие — в Instagram</p>
+        <div class="colors"><span class="color" style="background:#b6a9cf"></span><span class="color" style="background:#6d7082"></span></div>
+        <a class="btn" href="https://wa.me/996507981397?text=Здравствуйте!%20Какие%20б/у%20iPhone%20есть%20в%20наличии?">Узнать наличие →</a>
+      </div>
+    </article>
+
+    <article class="product" data-type="accessories">
+      <div class="product-image">🎧</div>
+      <div class="product-info">
+        <h3>Аксессуары</h3>
+        <p>Чехлы, защитные стёкла, зарядки, наушники</p>
+        <a class="btn" href="https://wa.me/996507981397?text=Здравствуйте!%20Интересуют%20аксессуары">Подобрать →</a>
+      </div>
+    </article>
+  </div>
+  <p class="note">Цены и наличие меняются каждый день — пишите в WhatsApp или смотрите <a href="https://www.instagram.com/bars_mobilekg/" style="color:var(--cyan)">Instagram @bars_mobilekg</a>.</p>
+</section>
+
+<section class="promo-grid" id="installment">
+  <div class="promo">
+    <h2>Рассрочка в магазине</h2>
     <ol>
-      <li><b>Выбираете телефон</b> и вносите первоначальный взнос.</li>
-      <li><b>Подписываем договор рассрочки</b> с графиком платежей.</li>
-      <li><b>Телефон подключается к системе управления устройствами</b> магазина на период рассрочки.</li>
-      <li><b>После полной оплаты</b> телефон переходит в вашу собственность и отключается от системы управления.</li>
+      <li>Выбираете телефон и вносите первоначальный взнос.</li>
+      <li>Подписываем договор рассрочки с графиком платежей.</li>
+      <li>На время рассрочки телефон подключается к системе управления устройствами магазина.</li>
+      <li>После полной оплаты телефон переходит в вашу собственность и отключается от системы.</li>
     </ol>
-  </section>
+    <p>Также можно оформить рассрочку через банк.</p>
+    <a href="https://wa.me/996507981397?text=Здравствуйте!%20Хочу%20оформить%20рассрочку" class="btn btn-blue">Узнать условия →</a>
+    <div class="promo-decoration">📱</div>
+  </div>
 
-  <section id="contacts">
-    <h2>Контакты и реквизиты</h2>
-    <table>
-      <tr><td>Магазин</td><td>Bars Mobile, ТЦ Old Bishkek, павильон N19, г. Бишкек</td></tr>
-      <tr><td>Часы работы</td><td>Ежедневно 10:00–22:00</td></tr>
-      <tr><td>WhatsApp</td><td><a class="link" href="https://wa.me/996507981397">+996 507 981 397</a></td></tr>
-      <tr><td>Телефон</td><td><a class="link" href="tel:+996772747282">+996 772 747 282</a></td></tr>
-      <tr><td>E-mail</td><td><a class="link" href="mailto:admin@barsmobile.kg">admin@barsmobile.kg</a></td></tr>
-      <tr><td>Instagram</td><td><a class="link" href="https://www.instagram.com/bars_mobilekg/">@bars_mobilekg</a></td></tr>
-      <tr><td>Продавец</td><td>Индивидуальный предприниматель Таласбеков Дастан Таласбекович</td></tr>
-      <tr><td>Свидетельство ИП</td><td>№ 004-2023-169-1172 от 16.06.2023, УГНС по Свердловскому району г. Бишкек</td></tr>
-      <tr><td>Юридический адрес</td><td>Кыргызская Республика, г. Бишкек, Первомайский район, пр. Чынгыза Айтматова</td></tr>
-    </table>
-  </section>
+  <div class="promo trade" id="trade">
+    <h2>Trade-in и скупка</h2>
+    <p>Сдайте старый телефон в зачёт нового и доплатите разницу — или продайте его нам.</p>
+    <a href="https://wa.me/996507981397?text=Здравствуйте!%20Интересует%20Trade-in" class="btn btn-outline">Оценить телефон →</a>
+    <div class="promo-decoration">↻</div>
+  </div>
+</section>
+
+<section id="service">
+  <div class="section-title"><h2>Сервис и поддержка</h2></div>
+  <div class="benefits">
+    <div class="benefit"><span class="benefit-icon">🛠</span><div><strong>Ремонт</strong><small>Ремонт телефонов</small></div></div>
+    <div class="benefit"><span class="benefit-icon">🎧</span><div><strong>Аксессуары</strong><small>Всё для вашего iPhone</small></div></div>
+    <div class="benefit"><span class="benefit-icon">✓</span><div><strong>Проверка</strong><small>Перед покупкой</small></div></div>
+    <div class="benefit"><span class="benefit-icon">🚚</span><div><strong>Доставка</strong><small>По Кыргызстану</small></div></div>
+  </div>
+</section>
+
+<section id="contacts">
+  <div class="section-title"><h2>Контакты и реквизиты</h2></div>
+  <div class="contact-grid">
+    <div class="card">
+      <h3>Магазин</h3>
+      <table>
+        <tr><td>Адрес</td><td>г. Бишкек, ТЦ Old Bishkek, павильон N19</td></tr>
+        <tr><td>Часы работы</td><td>Ежедневно 10:00–22:00</td></tr>
+        <tr><td>WhatsApp</td><td><a href="https://wa.me/996507981397">+996 507 981 397</a></td></tr>
+        <tr><td>Телефон</td><td><a href="tel:+996772747282">+996 772 747 282</a></td></tr>
+        <tr><td>E-mail</td><td><a href="mailto:admin@barsmobile.kg">admin@barsmobile.kg</a></td></tr>
+        <tr><td>Instagram</td><td><a href="https://www.instagram.com/bars_mobilekg/">@bars_mobilekg</a></td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h3>Продавец</h3>
+      <table>
+        <tr><td>Продавец</td><td>Индивидуальный предприниматель Таласбеков Дастан Таласбекович</td></tr>
+        <tr><td>Свидетельство ИП</td><td>№ 004-2023-169-1172 от 16.06.2023</td></tr>
+        <tr><td>Выдано</td><td>УГНС по Свердловскому району г. Бишкек</td></tr>
+        <tr><td>Юридический адрес</td><td>Кыргызская Республика, г. Бишкек, Первомайский район, пр. Чынгыза Айтматова</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer>
-  <div class="wrap">© 2026 Bars Mobile · ИП Таласбеков Д.Т. · Бишкек, Кыргызстан<br>Individual Entrepreneur Talasbekov Dastan Talasbekovich · Bishkek, Kyrgyz Republic</div>
+  <div class="container footer-content">
+    <div>
+      <h3>Барс Мобайл · Bars Mobile</h3>
+      <p>Твой новый iPhone ближе, чем кажется.</p>
+      <p>© 2026 ИП Таласбеков Д.Т. · Individual Entrepreneur Talasbekov Dastan Talasbekovich, Bishkek, Kyrgyz Republic</p>
+    </div>
+    <div>
+      <h3>Магазин</h3>
+      <p>Old Bishkek, павильон N19</p>
+      <p>Ежедневно 10:00–22:00</p>
+    </div>
+    <div>
+      <h3>Связаться</h3>
+      <p><a href="https://wa.me/996507981397">WhatsApp →</a></p>
+      <p><a href="https://www.instagram.com/bars_mobilekg/">Instagram →</a></p>
+      <p><a href="mailto:admin@barsmobile.kg">admin@barsmobile.kg</a></p>
+    </div>
+  </div>
 </footer>
+
+<script>
+const filters=document.querySelectorAll('.filter');
+const products=document.querySelectorAll('.product');
+filters.forEach(button=>{
+  button.addEventListener('click',()=>{
+    filters.forEach(i=>i.classList.remove('active'));
+    button.classList.add('active');
+    const s=button.dataset.filter;
+    products.forEach(p=>{p.style.display=(s==='all'||p.dataset.type===s)?'flex':'none';});
+  });
+});
+</script>
 </body>
 </html>
